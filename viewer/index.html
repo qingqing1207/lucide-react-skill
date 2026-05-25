@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucide React Icon Browser</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f7f7f5;
+      --bg-hover: #f0f0ec;
+      --text: #1a1a1a;
+      --text-muted: #6b6b6b;
+      --text-faint: #999999;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.16);
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --star: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1a1a;
+        --bg-soft: #242424;
+        --bg-hover: #2e2e2e;
+        --text: #f0f0f0;
+        --text-muted: #999999;
+        --text-faint: #666666;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --accent: #60a5fa;
+        --accent-soft: #1e3a5f;
+        --star: #fbbf24;
+        --success: #4ade80;
+        --danger: #f87171;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    /* ===== Header ===== */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 16px;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header .subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    /* ===== Search bar ===== */
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      padding: 8px 0;
+      z-index: 10;
+    }
+
+    .search-wrapper {
+      flex: 1;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      font-size: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--bg);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-faint);
+      pointer-events: none;
+    }
+
+    .search-shortcut {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      color: var(--text-faint);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 6px;
+      pointer-events: none;
+    }
+
+    .category-select {
+      padding: 10px 14px;
+      font-size: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      cursor: pointer;
+      min-width: 160px;
+    }
+
+    .category-select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* ===== Meta info bar ===== */
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .copy-toast {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--success);
+      opacity: 0;
+      transition: opacity 0.2s;
+      font-weight: 500;
+    }
+
+    .copy-toast.visible {
+      opacity: 1;
+    }
+
+    /* ===== Sections (Favorites / Recent) ===== */
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-count {
+      font-size: 12px;
+      color: var(--text-faint);
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .section-clear {
+      font-size: 12px;
+      color: var(--text-faint);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: inherit;
+    }
+
+    .section-clear:hover {
+      background: var(--bg-hover);
+      color: var(--text-muted);
+    }
+
+    /* ===== Icon grid ===== */
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 8px;
+    }
+
+    .icon-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.12s;
+      font-family: inherit;
+    }
+
+    .icon-card:hover {
+      background: var(--bg-soft);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .icon-card:active {
+      transform: translateY(0);
+    }
+
+    .icon-card.copied {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .icon-card-svg {
+      color: var(--text);
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-card-svg svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .icon-card-name {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      word-break: break-all;
+      line-height: 1.3;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    }
+
+    .icon-star {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      opacity: 0;
+      transition: all 0.15s;
+      color: var(--text-faint);
+      padding: 0;
+    }
+
+    .icon-card:hover .icon-star {
+      opacity: 1;
+    }
+
+    .icon-star:hover {
+      background: var(--bg-hover);
+      color: var(--star);
+    }
+
+    .icon-star.active {
+      opacity: 1;
+      color: var(--star);
+    }
+
+    .icon-star.active svg {
+      fill: var(--star);
+    }
+
+    /* ===== Empty state ===== */
+    .empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-faint);
+      font-size: 13px;
+    }
+
+    .empty-title {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* ===== Loading state ===== */
+    .loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 16px;
+      color: var(--text-muted);
+      gap: 12px;
+    }
+
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ===== Detail panel ===== */
+    .detail-panel {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 360px;
+      max-width: calc(100vw - 48px);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.06);
+      padding: 16px;
+      z-index: 100;
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+    }
+
+    .detail-panel.visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .detail-icon-preview {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-soft);
+      border-radius: 8px;
+      flex-shrink: 0;
+      color: var(--text);
+    }
+
+    .detail-icon-preview svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .detail-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .detail-pascal {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .detail-kebab {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    }
+
+    .detail-tags {
+      font-size: 11px;
+      color: var(--text-faint);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .detail-close {
+      background: none;
+      border: none;
+      color: var(--text-faint);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .detail-close:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    .detail-code {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+      font-size: 12px;
+      color: var(--text);
+      margin-bottom: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .detail-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .detail-actions .btn {
+      flex: 1;
+      justify-content: center;
+      font-size: 12px;
+      padding: 6px 10px;
+    }
+
+    /* ===== Reset modal ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+    }
+
+    .modal-overlay.visible {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 360px;
+      width: 90%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .modal-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+      border-color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      opacity: 0.9;
+      background: var(--danger);
+    }
+
+    /* ===== Tabs ===== */
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      margin: -6px 0 18px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 12px;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .badge {
+      min-width: 20px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-size: 11px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .tab-btn.active .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    /* ===== Used in project ===== */
+    .used-status {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .used-summary {
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .used-project-root,
+    .used-hint {
+      color: var(--text-muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .used-project-root,
+    .file-path {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    }
+
+    .rescan-area {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .btn.spinning svg {
+      animation: spin 0.8s linear infinite;
+    }
+
+    .warning-box {
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.08);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .warning-box-title {
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .warning-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .warning-box li + li {
+      margin-top: 4px;
+    }
+
+    .file-group {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .file-group-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .file-path {
+      overflow-wrap: anywhere;
+    }
+
+    .file-icon-count {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      font-size: 12px;
+    }
+
+    .used-icon-grid {
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .app { padding: 16px; }
+      .search-bar { flex-direction: column; }
+      .category-select { width: 100%; }
+      .tabs { overflow-x: auto; }
+      .used-status { flex-direction: column; }
+      .rescan-area { align-items: flex-start; }
+      .detail-panel { right: 16px; bottom: 16px; left: 16px; width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>
+          <span style="color: var(--accent);">●</span>
+          Lucide React Icons
+          <span class="subtitle" id="total-count"></span>
+        </h1>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-ghost" id="reset-btn" title="Clear favorites and recents">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+          Reset
+        </button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Icon browser views">
+      <button class="tab-btn active" id="tab-all" type="button" data-tab="all" aria-controls="all-tab-panel" aria-selected="true">
+        All icons
+      </button>
+      <button class="tab-btn" id="tab-used" type="button" data-tab="used" aria-controls="used-tab-panel" aria-selected="false">
+        Used in project <span class="badge" id="used-tab-badge">0</span>
+      </button>
+    </nav>
+
+    <div class="tab-panel" id="all-tab-panel">
+    <div class="search-bar">
+      <div class="search-wrapper">
+        <span class="search-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Search icons by name or tag..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <kbd class="search-shortcut" id="kbd-hint">/</kbd>
+      </div>
+      <select class="category-select" id="category-select">
+        <option value="all">All categories</option>
+      </select>
+    </div>
+
+    <div class="meta-bar">
+      <span id="result-count">Loading…</span>
+      <span class="copy-toast" id="copy-toast">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <span id="copy-toast-text">Copied!</span>
+      </span>
+    </div>
+
+    <!-- Favorites section -->
+    <section class="section" id="favorites-section" style="display:none;">
+      <div class="section-header">
+        <div class="section-title">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--star);"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Favorites
+          <span class="section-count" id="favorites-count"></span>
+        </div>
+        <button class="section-clear" id="favorites-clear">Clear</button>
+      </div>
+      <div class="icon-grid" id="favorites-grid"></div>
+    </section>
+
+    <!-- Recent section -->
+    <section class="section" id="recent-section" style="display:none;">
+      <div class="section-header">
+        <div class="section-title">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Recently used
+          <span class="section-count" id="recent-count"></span>
+        </div>
+        <button class="section-clear" id="recent-clear">Clear</button>
+      </div>
+      <div class="icon-grid" id="recent-grid"></div>
+    </section>
+
+    <!-- All icons -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">
+          All icons
+          <span class="section-count" id="all-count"></span>
+        </div>
+      </div>
+      <div id="all-icons-container">
+        <div class="loading">
+          <div class="spinner"></div>
+          <div>Loading icon library...</div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <div class="tab-panel" id="used-tab-panel" hidden>
+      <section class="section">
+        <div class="used-status">
+          <div>
+            <div class="used-summary" id="used-summary">
+              &#128230; Project icon usage has not loaded yet.
+            </div>
+            <div class="used-project-root" id="used-project-root"></div>
+          </div>
+          <div class="rescan-area">
+            <button class="btn" id="rescan-used-btn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+              Re-scan
+            </button>
+            <div class="used-hint">To regenerate scan data, restart the server with <code>bash scripts/start.sh</code>.</div>
+          </div>
+        </div>
+
+        <div id="used-warnings"></div>
+        <div id="used-icons-container">
+          <div class="empty">
+            <div class="empty-title">Project icons not loaded</div>
+            <div>Open this tab to load scan data.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Detail panel -->
+  <div class="detail-panel" id="detail-panel">
+    <div class="detail-header">
+      <div class="detail-icon-preview" id="detail-icon"></div>
+      <div class="detail-info">
+        <div class="detail-pascal" id="detail-pascal"></div>
+        <div class="detail-kebab" id="detail-kebab"></div>
+        <div class="detail-tags" id="detail-tags"></div>
+      </div>
+      <button class="detail-close" id="detail-close" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="detail-code" id="detail-code"></div>
+    <div class="detail-actions">
+      <button class="btn" id="copy-name-btn">Copy name</button>
+      <button class="btn" id="copy-import-btn">Copy import</button>
+    </div>
+  </div>
+
+  <!-- Reset modal -->
+  <div class="modal-overlay" id="reset-modal">
+    <div class="modal">
+      <div class="modal-title">Clear all data?</div>
+      <div class="modal-text">This will remove your favorites and recently used icons. This cannot be undone.</div>
+      <div class="modal-actions">
+        <button class="btn" id="reset-cancel">Cancel</button>
+        <button class="btn btn-danger" id="reset-confirm">Clear all</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    // ============================================================
+    // Lucide React Icon Browser
+    // ============================================================
+    // Loads the lucide library + tags/categories metadata from CDN.
+    // No local dependencies, no build step.
+    // ============================================================
+
+    const STORAGE_KEY_FAVORITES = 'lucide-skill:favorites';
+    const STORAGE_KEY_RECENT = 'lucide-skill:recent';
+    const RECENT_LIMIT = 24;
+
+    // --- State ---
+    let allIcons = [];           // [{ kebabName, pascalName, tags, categories }]
+    let iconsByName = {};        // pascalName -> icon entry
+    let lucideIcons = {};        // from lucide CDN
+    let favorites = new Set(loadJSON(STORAGE_KEY_FAVORITES, []));
+    let recent = loadJSON(STORAGE_KEY_RECENT, []); // array of pascalName, most recent first
+    let currentSelection = null;
+    let currentQuery = '';
+    let currentCategory = 'all';
+    let activeTab = 'all';
+    let iconsLoaded = false;
+    let projectIconData = null;
+    let projectIconsLoaded = false;
+    let projectIconsLoading = false;
+
+    // --- DOM refs ---
+    const $ = (id) => document.getElementById(id);
+    const searchInput = $('search-input');
+    const categorySelect = $('category-select');
+    const allContainer = $('all-icons-container');
+    const resultCount = $('result-count');
+    const totalCount = $('total-count');
+    const allCount = $('all-count');
+    const favSection = $('favorites-section');
+    const favGrid = $('favorites-grid');
+    const favCount = $('favorites-count');
+    const recentSection = $('recent-section');
+    const recentGrid = $('recent-grid');
+    const recentCount = $('recent-count');
+    const detailPanel = $('detail-panel');
+    const copyToast = $('copy-toast');
+    const copyToastText = $('copy-toast-text');
+    const allPanel = $('all-tab-panel');
+    const usedPanel = $('used-tab-panel');
+    const usedTabBadge = $('used-tab-badge');
+    const usedSummary = $('used-summary');
+    const usedProjectRoot = $('used-project-root');
+    const usedWarnings = $('used-warnings');
+    const usedContainer = $('used-icons-container');
+    const rescanUsedBtn = $('rescan-used-btn');
+    const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+
+    // --- localStorage helpers ---
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        console.warn('Failed to save to localStorage:', e);
+      }
+    }
+
+    // --- Naming ---
+    function kebabToPascal(kebab) {
+      return kebab
+        .split('-')
+        .map(part => part.charAt(0).toUpperCase() + part.slice(1))
+        .join('');
+    }
+
+    function pascalToKebab(pascal) {
+      return pascal
+        .replace(/([A-Z])/g, '-$1')
+        .replace(/^-/, '')
+        .toLowerCase();
+    }
+
+    // --- Data loading ---
+    async function loadLucideIcons() {
+      const urls = [
+        'https://esm.sh/lucide@latest',
+        'https://cdn.jsdelivr.net/npm/lucide@latest/+esm'
+      ];
+      let lastError;
+
+      for (const url of urls) {
+        try {
+          const lucideModule = await import(url);
+          if (lucideModule.icons) return lucideModule.icons;
+          throw new Error(`Lucide module from ${url} did not export icons`);
+        } catch (error) {
+          lastError = error;
+          console.warn(`Failed to load lucide icons from ${url}:`, error);
+        }
+      }
+
+      throw lastError || new Error('Failed to load lucide icons');
+    }
+
+    async function loadOptionalJSON(urls, fallback) {
+      for (const url of urls) {
+        try {
+          const response = await fetch(url);
+          if (!response.ok) {
+            console.warn(`Skipping ${url}: HTTP ${response.status}`);
+            continue;
+          }
+          return await response.json();
+        } catch (error) {
+          console.warn(`Failed to load ${url}:`, error);
+        }
+      }
+
+      return fallback;
+    }
+
+    async function loadData() {
+      try {
+        // Load lucide icon definitions (used for rendering)
+        lucideIcons = await loadLucideIcons();
+
+        // Load tag metadata from CDN, and category metadata from local files
+        // generated from Lucide's source metadata.
+        const [tags, categories, categoryLabels] = await Promise.all([
+          loadOptionalJSON([
+            'https://unpkg.com/lucide-static@latest/tags.json',
+            'https://cdn.jsdelivr.net/npm/lucide-static@latest/tags.json'
+          ], {}),
+          loadOptionalJSON(['./categories.json'], {}),
+          loadOptionalJSON(['./category-labels.json'], {})
+        ]);
+
+        // Build icon list — iterate over what's actually in lucide
+        const allPascalNames = Object.keys(lucideIcons);
+        allIcons = [];
+
+        for (const pascalName of allPascalNames) {
+          // Convert PascalCase -> kebab-case for metadata lookup
+          const kebabName = pascalToKebab(pascalName);
+
+          const entry = {
+            kebabName,
+            pascalName,
+            tags: tags[kebabName] || [],
+            categories: categories[kebabName] || []
+          };
+          allIcons.push(entry);
+          iconsByName[pascalName] = entry;
+        }
+
+        // Sort alphabetically by default
+        allIcons.sort((a, b) => a.kebabName.localeCompare(b.kebabName));
+
+        // Populate category dropdown
+        const allCats = new Set();
+        Object.values(categories).forEach(arr => arr.forEach(c => allCats.add(c)));
+        const sortedCats = Array.from(allCats).sort((a, b) =>
+          (categoryLabels[a] || a).localeCompare(categoryLabels[b] || b)
+        );
+        sortedCats.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = categoryLabels[c] || c;
+          categorySelect.appendChild(opt);
+        });
+
+        totalCount.textContent = `(${allIcons.length} total)`;
+        iconsLoaded = true;
+        renderAll();
+        if (activeTab === 'used') renderProjectIcons();
+      } catch (error) {
+        console.error('Failed to load icon data:', error);
+        allContainer.innerHTML = `
+          <div class="empty">
+            <div class="empty-title">Failed to load icons</div>
+            <div>Check your internet connection and refresh.</div>
+            <div style="margin-top:8px; font-family: monospace; font-size: 11px;">${error.message}</div>
+          </div>
+        `;
+      }
+    }
+
+    // --- Icon SVG rendering ---
+    function createIconSVG(pascalName, size = 22) {
+      const iconNode = lucideIcons[pascalName];
+      if (!iconNode) return '';
+
+      // iconNode is an array like [['path', { d: '...' }], ['circle', { cx: '12', ... }]]
+      const children = iconNode
+        .map(([tag, attrs]) => {
+          const attrStr = Object.entries(attrs)
+            .map(([k, v]) => `${k}="${v}"`)
+            .join(' ');
+          return `<${tag} ${attrStr} />`;
+        })
+        .join('');
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${children}</svg>`;
+    }
+
+    // --- Card rendering ---
+    function renderIconCard(icon, opts = {}) {
+      const card = document.createElement('button');
+      card.className = 'icon-card';
+      card.dataset.name = icon.pascalName;
+      card.title = `${icon.pascalName}${icon.tags.length ? '\nTags: ' + icon.tags.join(', ') : ''}`;
+
+      // Icon SVG
+      const svgWrap = document.createElement('div');
+      svgWrap.className = 'icon-card-svg';
+      svgWrap.innerHTML = createIconSVG(icon.pascalName, 22);
+      card.appendChild(svgWrap);
+
+      // Name label
+      const nameEl = document.createElement('div');
+      nameEl.className = 'icon-card-name';
+      nameEl.textContent = icon.kebabName;
+      card.appendChild(nameEl);
+
+      // Star (favorite) button
+      const star = document.createElement('button');
+      star.className = 'icon-star';
+      if (favorites.has(icon.pascalName)) star.classList.add('active');
+      star.setAttribute('aria-label', 'Toggle favorite');
+      star.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+      star.onclick = (e) => {
+        e.stopPropagation();
+        toggleFavorite(icon.pascalName);
+      };
+      card.appendChild(star);
+
+      // Click → select icon
+      card.onclick = () => selectIcon(icon, card);
+
+      return card;
+    }
+
+    // --- Main rendering ---
+    function renderAll() {
+      renderFavorites();
+      renderRecent();
+      renderAllIcons();
+    }
+
+    function renderFavorites() {
+      const items = Array.from(favorites)
+        .map(name => iconsByName[name])
+        .filter(Boolean);
+
+      if (items.length === 0) {
+        favSection.style.display = 'none';
+        return;
+      }
+
+      favSection.style.display = '';
+      favCount.textContent = `(${items.length})`;
+      favGrid.innerHTML = '';
+      items.forEach(icon => favGrid.appendChild(renderIconCard(icon)));
+    }
+
+    function renderRecent() {
+      const items = recent
+        .map(name => iconsByName[name])
+        .filter(Boolean);
+
+      if (items.length === 0) {
+        recentSection.style.display = 'none';
+        return;
+      }
+
+      recentSection.style.display = '';
+      recentCount.textContent = `(${items.length})`;
+      recentGrid.innerHTML = '';
+      items.forEach(icon => recentGrid.appendChild(renderIconCard(icon)));
+    }
+
+    function renderAllIcons() {
+      const q = currentQuery.toLowerCase().trim();
+      const cat = currentCategory;
+
+      // Filter
+      let filtered = allIcons.filter(icon => {
+        if (cat !== 'all' && !icon.categories.includes(cat)) return false;
+        if (!q) return true;
+        return (
+          icon.kebabName.includes(q) ||
+          icon.pascalName.toLowerCase().includes(q) ||
+          icon.tags.some(t => t.toLowerCase().includes(q))
+        );
+      });
+
+      // Smart sort: exact match > prefix match > name contains > tag match
+      if (q) {
+        filtered.sort((a, b) => scoreMatch(b, q) - scoreMatch(a, q));
+      }
+
+      resultCount.textContent = `${filtered.length} icon${filtered.length === 1 ? '' : 's'}`;
+      allCount.textContent = `(${filtered.length})`;
+
+      if (filtered.length === 0) {
+        allContainer.innerHTML = `
+          <div class="empty">
+            <div class="empty-title">No icons found</div>
+            <div>Try a different search term or category.</div>
+          </div>
+        `;
+        return;
+      }
+
+      // Render grid (no virtualization — 1500 icons is fine for browser perf
+      // with simple SVG; complexity not worth it)
+      const grid = document.createElement('div');
+      grid.className = 'icon-grid';
+      const frag = document.createDocumentFragment();
+      filtered.forEach(icon => frag.appendChild(renderIconCard(icon)));
+      grid.appendChild(frag);
+
+      allContainer.innerHTML = '';
+      allContainer.appendChild(grid);
+    }
+
+    function scoreMatch(icon, q) {
+      const kebab = icon.kebabName;
+      const pascal = icon.pascalName.toLowerCase();
+      if (kebab === q || pascal === q) return 1000;
+      if (kebab.startsWith(q) || pascal.startsWith(q)) return 500;
+      if (kebab.includes(q) || pascal.includes(q)) return 100;
+      if (icon.tags.some(t => t.toLowerCase() === q)) return 50;
+      if (icon.tags.some(t => t.toLowerCase().startsWith(q))) return 25;
+      return 10;
+    }
+
+    // --- Project icon scan rendering ---
+    function getProjectIconEntry(pascalName) {
+      return iconsByName[pascalName] || {
+        kebabName: pascalToKebab(pascalName),
+        pascalName,
+        tags: [],
+        categories: []
+      };
+    }
+
+    function escapeHTML(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatRelativeTime(isoString) {
+      const scanned = new Date(isoString);
+      if (Number.isNaN(scanned.getTime())) return 'recently';
+
+      const seconds = Math.max(0, Math.floor((Date.now() - scanned.getTime()) / 1000));
+      if (seconds < 45) return 'just now';
+
+      const minutes = Math.floor(seconds / 60);
+      if (minutes < 60) return `${minutes} min ago`;
+
+      const hours = Math.floor(minutes / 60);
+      if (hours < 24) return `${hours} hr ago`;
+
+      const days = Math.floor(hours / 24);
+      return `${days} day${days === 1 ? '' : 's'} ago`;
+    }
+
+    function updateUsedBadge(count) {
+      usedTabBadge.textContent = String(count || 0);
+    }
+
+    function renderProjectLoading() {
+      usedSummary.innerHTML = '&#128230; Loading project icon usage...';
+      usedProjectRoot.textContent = '';
+      usedWarnings.innerHTML = '';
+      usedContainer.innerHTML = `
+        <div class="loading">
+          <div class="spinner"></div>
+          <div>Loading project icon usage...</div>
+        </div>
+      `;
+    }
+
+    async function loadProjectIconsData(opts = {}) {
+      const force = Boolean(opts.force);
+      if (projectIconsLoading) return;
+      if (projectIconsLoaded && !force) {
+        renderProjectIcons();
+        return;
+      }
+
+      projectIconsLoading = true;
+      renderProjectLoading();
+
+      try {
+        const cacheBust = force ? `?t=${Date.now()}` : '';
+        const response = await fetch(`./current-project-icons.json${cacheBust}`, {
+          cache: 'no-store'
+        });
+
+        if (!response.ok) {
+          projectIconData = null;
+        } else {
+          projectIconData = await response.json();
+        }
+      } catch (error) {
+        projectIconData = null;
+      } finally {
+        projectIconsLoaded = true;
+        projectIconsLoading = false;
+        updateUsedBadge(projectIconData?.totalIcons || 0);
+        renderProjectIcons();
+      }
+    }
+
+    function renderProjectWarnings(warnings) {
+      if (!warnings || warnings.length === 0) {
+        usedWarnings.innerHTML = '';
+        return;
+      }
+
+      usedWarnings.innerHTML = `
+        <div class="warning-box">
+          <div class="warning-box-title">Warnings</div>
+          <ul>
+            ${warnings.map(w => `
+              <li><span class="file-path">${escapeHTML(w.file)}</span>: ${escapeHTML(w.message)}</li>
+            `).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderProjectIcons() {
+      if (!projectIconsLoaded) {
+        renderProjectLoading();
+        return;
+      }
+
+      if (!projectIconData || projectIconData.totalIcons === 0) {
+        updateUsedBadge(0);
+        usedSummary.innerHTML = '&#128230; 0 icons across 0 files';
+        usedProjectRoot.textContent = projectIconData?.projectRoot || '';
+        renderProjectWarnings(projectIconData?.warnings || []);
+        usedContainer.innerHTML = `
+          <div class="empty">
+            <div class="empty-title">No project icons found</div>
+            <div>Make sure you're running this from a project root that uses lucide-react.</div>
+          </div>
+        `;
+        return;
+      }
+
+      if (!iconsLoaded) {
+        usedSummary.innerHTML = '&#128230; Loading icon library...';
+        usedProjectRoot.textContent = projectIconData.projectRoot || '';
+        renderProjectWarnings(projectIconData.warnings || []);
+        usedContainer.innerHTML = `
+          <div class="loading">
+            <div class="spinner"></div>
+            <div>Loading icon library...</div>
+          </div>
+        `;
+        return;
+      }
+
+      const totalIcons = projectIconData.totalIcons || 0;
+      const totalFiles = projectIconData.totalFiles || 0;
+      usedSummary.innerHTML = `&#128230; ${totalIcons} icon${totalIcons === 1 ? '' : 's'} across ${totalFiles} file${totalFiles === 1 ? '' : 's'} · Scanned ${formatRelativeTime(projectIconData.scannedAt)}`;
+      usedProjectRoot.textContent = projectIconData.projectRoot || '';
+      renderProjectWarnings(projectIconData.warnings || []);
+
+      const fragment = document.createDocumentFragment();
+      for (const [filePath, iconNames] of Object.entries(projectIconData.byFile || {})) {
+        const group = document.createElement('section');
+        group.className = 'file-group';
+
+        const header = document.createElement('div');
+        header.className = 'file-group-header';
+
+        const pathEl = document.createElement('div');
+        pathEl.className = 'file-path';
+        pathEl.textContent = filePath;
+
+        const countEl = document.createElement('div');
+        countEl.className = 'file-icon-count';
+        countEl.textContent = `[${iconNames.length} icon${iconNames.length === 1 ? '' : 's'}]`;
+
+        header.append(pathEl, countEl);
+        group.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'icon-grid used-icon-grid';
+        iconNames.forEach(name => grid.appendChild(renderIconCard(getProjectIconEntry(name))));
+        group.appendChild(grid);
+
+        fragment.appendChild(group);
+      }
+
+      usedContainer.innerHTML = '';
+      usedContainer.appendChild(fragment);
+    }
+
+    function setActiveTab(tab, updateHash = true) {
+      activeTab = tab === 'used' ? 'used' : 'all';
+
+      allPanel.hidden = activeTab !== 'all';
+      usedPanel.hidden = activeTab !== 'used';
+
+      tabButtons.forEach(button => {
+        const isActive = button.dataset.tab === activeTab;
+        button.classList.toggle('active', isActive);
+        button.setAttribute('aria-selected', String(isActive));
+      });
+
+      if (updateHash && location.hash !== `#${activeTab}`) {
+        history.replaceState(null, '', `#${activeTab}`);
+      }
+
+      if (activeTab === 'used') {
+        loadProjectIconsData();
+      }
+    }
+
+    // --- Selection & copy ---
+    async function selectIcon(icon, cardEl) {
+      currentSelection = icon;
+
+      // Copy to clipboard
+      try {
+        await navigator.clipboard.writeText(icon.pascalName);
+        showCopyToast(`Copied: ${icon.pascalName}`);
+      } catch (e) {
+        showCopyToast('Copy failed — select and copy from panel', true);
+      }
+
+      // Flash card
+      if (cardEl) {
+        cardEl.classList.add('copied');
+        setTimeout(() => cardEl.classList.remove('copied'), 600);
+      }
+
+      // Update recent list
+      recent = [icon.pascalName, ...recent.filter(n => n !== icon.pascalName)].slice(0, RECENT_LIMIT);
+      saveJSON(STORAGE_KEY_RECENT, recent);
+      renderRecent();
+
+      // Show detail panel
+      showDetail(icon);
+    }
+
+    function showDetail(icon) {
+      $('detail-icon').innerHTML = createIconSVG(icon.pascalName, 28);
+      $('detail-pascal').textContent = icon.pascalName;
+      $('detail-kebab').textContent = icon.kebabName;
+      $('detail-tags').textContent = icon.tags.length
+        ? 'Tags: ' + icon.tags.join(', ')
+        : '';
+      $('detail-code').textContent = `import { ${icon.pascalName} } from 'lucide-react';`;
+      detailPanel.classList.add('visible');
+    }
+
+    function hideDetail() {
+      detailPanel.classList.remove('visible');
+      currentSelection = null;
+    }
+
+    let copyToastTimer = null;
+    function showCopyToast(text, isError = false) {
+      copyToastText.textContent = text;
+      copyToast.style.color = isError ? 'var(--danger)' : 'var(--success)';
+      copyToast.classList.add('visible');
+      clearTimeout(copyToastTimer);
+      copyToastTimer = setTimeout(() => {
+        copyToast.classList.remove('visible');
+      }, 1800);
+    }
+
+    // --- Favorites ---
+    function toggleFavorite(pascalName) {
+      if (favorites.has(pascalName)) {
+        favorites.delete(pascalName);
+      } else {
+        favorites.add(pascalName);
+      }
+      saveJSON(STORAGE_KEY_FAVORITES, Array.from(favorites));
+      renderAll(); // re-render to update star states + favorites section
+      if (activeTab === 'used') renderProjectIcons();
+    }
+
+    // --- Event handlers ---
+    let searchDebounce = null;
+    searchInput.addEventListener('input', (e) => {
+      currentQuery = e.target.value;
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(() => renderAllIcons(), 80);
+    });
+
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (currentQuery) {
+          searchInput.value = '';
+          currentQuery = '';
+          renderAllIcons();
+        } else {
+          searchInput.blur();
+          hideDetail();
+        }
+      } else if (e.key === 'Enter') {
+        // Select first result
+        const firstCard = allContainer.querySelector('.icon-card');
+        if (firstCard) firstCard.click();
+      }
+    });
+
+    categorySelect.addEventListener('change', (e) => {
+      currentCategory = e.target.value;
+      renderAllIcons();
+    });
+
+    tabButtons.forEach(button => {
+      button.addEventListener('click', () => setActiveTab(button.dataset.tab));
+    });
+
+    window.addEventListener('hashchange', () => {
+      setActiveTab(location.hash === '#used' ? 'used' : 'all', false);
+    });
+
+    rescanUsedBtn.addEventListener('click', async () => {
+      rescanUsedBtn.classList.add('spinning');
+      await Promise.all([
+        loadProjectIconsData({ force: true }),
+        new Promise(resolve => setTimeout(resolve, 200))
+      ]);
+      rescanUsedBtn.classList.remove('spinning');
+    });
+
+    // Global keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      // "/" or Cmd+K to focus search (when not already typing)
+      if (
+        (e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) &&
+        document.activeElement !== searchInput &&
+        activeTab === 'all'
+      ) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
+      // Esc to hide detail
+      if (e.key === 'Escape' && document.activeElement !== searchInput) {
+        hideDetail();
+      }
+    });
+
+    // Detail panel buttons
+    $('detail-close').onclick = hideDetail;
+    $('copy-name-btn').onclick = async () => {
+      if (!currentSelection) return;
+      await navigator.clipboard.writeText(currentSelection.pascalName);
+      showCopyToast(`Copied: ${currentSelection.pascalName}`);
+    };
+    $('copy-import-btn').onclick = async () => {
+      if (!currentSelection) return;
+      const code = `import { ${currentSelection.pascalName} } from 'lucide-react';`;
+      await navigator.clipboard.writeText(code);
+      showCopyToast('Import statement copied');
+    };
+
+    // Section clear buttons
+    $('favorites-clear').onclick = () => {
+      if (confirm('Clear all favorites?')) {
+        favorites.clear();
+        saveJSON(STORAGE_KEY_FAVORITES, []);
+        renderAll();
+      }
+    };
+    $('recent-clear').onclick = () => {
+      recent = [];
+      saveJSON(STORAGE_KEY_RECENT, []);
+      renderAll();
+    };
+
+    // Reset modal
+    const resetModal = $('reset-modal');
+    $('reset-btn').onclick = () => resetModal.classList.add('visible');
+    $('reset-cancel').onclick = () => resetModal.classList.remove('visible');
+    $('reset-confirm').onclick = () => {
+      favorites.clear();
+      recent = [];
+        saveJSON(STORAGE_KEY_FAVORITES, []);
+        saveJSON(STORAGE_KEY_RECENT, []);
+        resetModal.classList.remove('visible');
+        renderAll();
+        if (activeTab === 'used') renderProjectIcons();
+      };
+    resetModal.onclick = (e) => {
+      if (e.target === resetModal) resetModal.classList.remove('visible');
+    };
+
+    // Detect platform for keyboard hint
+    const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+    $('kbd-hint').textContent = isMac ? '⌘K' : 'Ctrl+K';
+
+    // --- Boot ---
+    setActiveTab(location.hash === '#used' ? 'used' : 'all', false);
+    loadData();
+  </script>
+</body>
+</html>
